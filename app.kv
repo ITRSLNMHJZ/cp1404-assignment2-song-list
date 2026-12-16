@@ -1,0 +1,121 @@
+# Song List 2.0 graphical layout
+
+<MenuLabel@Label>:
+    color: 1, 1, 1, 1
+    font_size: '15sp'
+    halign: 'center'
+    valign: 'middle'
+    text_size: self.size
+
+<MenuButton@Button>:
+    background_normal: ''
+    background_down: ''
+    background_color: 0.44, 0.44, 0.44, 1
+    color: 1, 1, 1, 1
+    font_size: '15sp'
+
+<SongInput@TextInput>:
+    multiline: False
+    write_tab: False
+    background_color: 0.95, 0.95, 0.95, 1
+    foreground_color: 0, 0, 0, 1
+    cursor_color: 0, 0, 0, 1
+    font_size: '15sp'
+
+BoxLayout:
+    orientation: 'vertical'
+    canvas.before:
+        Color:
+            rgba: 0, 0, 0, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'horizontal'
+        size_hint_y: 0.08
+
+        MenuLabel:
+            text: 'Sort by:'
+            size_hint_x: 0.2
+
+        MenuLabel:
+            id: to_learn_label
+            text: 'To learn: 0'
+            size_hint_x: 0.4
+
+        MenuLabel:
+            id: learned_label
+            text: 'Learned: 0'
+            size_hint_x: 0.4
+
+    BoxLayout:
+        orientation: 'horizontal'
+        size_hint_y: 0.92
+
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_x: 0.2
+
+            Spinner:
+                id: sort_spinner
+                text: 'Artist'
+                values: ('Artist', 'Title', 'Year')
+                background_normal: ''
+                background_down: ''
+                background_color: 0.44, 0.44, 0.44, 1
+                color: 1, 1, 1, 1
+                font_size: '15sp'
+                size_hint_y: 0.12
+
+            MenuLabel:
+                text: 'Add New Song...'
+                size_hint_y: 0.09
+
+            MenuLabel:
+                text: 'Title:'
+                size_hint_y: 0.08
+
+            SongInput:
+                id: title_input
+                size_hint_y: 0.10
+
+            MenuLabel:
+                text: 'Artist:'
+                size_hint_y: 0.08
+
+            SongInput:
+                id: artist_input
+                size_hint_y: 0.10
+
+            MenuLabel:
+                text: 'Year:'
+                size_hint_y: 0.08
+
+            SongInput:
+                id: year_input
+                size_hint_y: 0.10
+
+            MenuButton:
+                text: 'Add Song'
+                size_hint_y: 0.12
+                on_release: app.add_song()
+
+            MenuButton:
+                text: 'Clear'
+                size_hint_y: 0.13
+                on_release: app.clear_fields()
+
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_x: 0.8
+
+            BoxLayout:
+                id: songs_layout
+                orientation: 'vertical'
+                size_hint_y: 0.90
+
+            MenuLabel:
+                id: status_label
+                text: ''
+                size_hint_y: 0.10
